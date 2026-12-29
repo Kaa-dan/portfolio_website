@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type IconProps = { className?: string };
 
 export function GitHubIcon({ className = "size-5" }: IconProps) {
@@ -57,3 +59,98 @@ export function MoonIcon({ className = "size-5" }: IconProps) {
     </svg>
   );
 }
+
+function Stroke({ className = "size-5", children }: IconProps & { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      {children}
+    </svg>
+  );
+}
+
+export const AppIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18M9 21V9" />
+  </Stroke>
+);
+
+export const GlobeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </Stroke>
+);
+
+export const ServerIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="4" width="18" height="7" rx="1.5" />
+    <rect x="3" y="13" width="18" height="7" rx="1.5" />
+    <path d="M7 7.5h.01M7 16.5h.01" />
+  </Stroke>
+);
+
+export const GaugeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 14l4-4" />
+    <path d="M3.3 18a10 10 0 1 1 17.4 0" />
+  </Stroke>
+);
+
+export const SparklesIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+    <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+  </Stroke>
+);
+
+export const UsersIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6" />
+  </Stroke>
+);
+
+export const ArrowRightIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Stroke>
+);
+
+export const ArrowUpRightIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </Stroke>
+);
+
+export const CalendarIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+  </Stroke>
+);
+
+export const CheckIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m5 12 5 5L20 7" />
+  </Stroke>
+);
+
+export const CopyIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="9" y="9" width="12" height="12" rx="2" />
+    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+  </Stroke>
+);
+
+export const PlusIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Stroke>
+);
+
+export const MenuIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Stroke>
+);

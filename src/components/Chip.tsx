@@ -1,7 +1,3 @@
 export function Chip({ children }: { children: string }) {
-  return (
-    <li className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground">
-      {children}
-    </li>
-  );
+  return <li className="rounded-md border border-border bg-surface px-2.5 py-0.5 text-sm text-muted">{children}</li>;
 }

@@ -2,12 +2,12 @@ import { resume } from "@/data/resume";
 
 export function Stats() {
   return (
-    <section aria-label="Highlights" className="reveal">
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
-        {resume.stats.map((s) => (
-          <div key={s.label} className="flex flex-col-reverse gap-1 bg-surface p-5 last:col-span-2 sm:last:col-span-1">
-            <dt className="text-sm text-muted">{s.label}</dt>
-            <dd className="text-3xl font-bold tracking-tight text-accent">{s.value}</dd>
+    <section aria-label="Results" className="border-y border-dashed border-border bg-band">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 sm:px-8 lg:grid-cols-4">
+        {resume.results.map((r) => (
+          <div key={r.label} className="reveal flex flex-col-reverse gap-1">
+            <dt className="max-w-[14rem] text-sm text-pretty text-muted">{r.label}</dt>
+            <dd className="font-serif text-5xl sm:text-6xl">{r.value}</dd>
           </div>
         ))}
       </dl>

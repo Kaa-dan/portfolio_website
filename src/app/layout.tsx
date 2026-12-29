@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { resume } from "@/data/resume";
 import "./globals.css";
 
@@ -13,16 +13,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const description = `${resume.name}: ${resume.title} (${resume.tagline}). ${resume.pitch}`;
+const serif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
+const hand = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+});
+
+const title = `${resume.shortName} | Freelance React & Next.js Developer`;
+const description = `${resume.headline} Web apps, websites, performance work and AI-native development for startups and businesses worldwide.`;
 
 export const metadata: Metadata = {
-  title: `${resume.name} | ${resume.title}`,
+  metadataBase: new URL(resume.siteUrl),
+  title,
   description,
-  openGraph: {
-    title: `${resume.name} | ${resume.title}`,
-    description,
-    type: "website",
-  },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", url: "/", siteName: resume.name },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 // Applies the saved/OS theme before first paint to avoid a flash.
@@ -33,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} ${hand.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
