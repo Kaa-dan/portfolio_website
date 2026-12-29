@@ -56,6 +56,12 @@ export const resume = {
   // Optional: put a photo in /public (e.g. /me.jpg) and set it here. It shows as a polaroid in the hero.
   photo: "",
   photoCaption: "me, probably mid-code-review",
+  // Optional: a short "hello" video. Use an embed URL (YouTube: https://www.youtube.com/embed/ID,
+  // Loom: https://www.loom.com/embed/ID) or a file in /public such as /hello.mp4.
+  videoUrl: "",
+  // Used for the live "what time is it where I am" line.
+  timeZone: "Asia/Kolkata",
+  place: "Kerala",
   hello: "Hi, I'm Nithin.",
   // Wrap one word in *single asterisks* to get the hand-drawn underline.
   headline: "I build websites and web apps that feel *good* to use.",
