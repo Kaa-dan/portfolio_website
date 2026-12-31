@@ -154,3 +154,10 @@ export const MenuIcon = (p: IconProps) => (
     <path d="M4 7h16M4 12h16M4 17h16" />
   </Stroke>
 );
+
+export const MonitorIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="2.5" y="4" width="19" height="13" rx="2" />
+    <path d="M8 21h8M12 17v4" />
+  </Stroke>
+);

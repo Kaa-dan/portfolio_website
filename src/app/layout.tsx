@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { resume } from "@/data/resume";
 import "./globals.css";
 
@@ -20,13 +20,8 @@ const serif = Instrument_Serif({
   subsets: ["latin"],
 });
 
-const hand = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-});
-
-const title = `${resume.shortName} | Freelance React & Next.js Developer`;
-const description = `${resume.headline} Web apps, websites, performance work and AI-native development for startups and businesses worldwide.`;
+const title = `${resume.name} | ${resume.title}`;
+const description = `${resume.hero.headline} Full-stack and AI engineer (React, Next.js, Node.js, TypeScript) open to senior roles and freelance projects: web apps, AI features, APIs and desktop apps.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(resume.siteUrl),
@@ -45,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} ${hand.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

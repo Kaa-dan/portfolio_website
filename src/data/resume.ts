@@ -10,7 +10,7 @@ export type Experience = {
   stack: string[];
 };
 
-export type ServiceIcon = "app" | "globe" | "server" | "gauge" | "sparkles" | "users";
+export type ServiceIcon = "app" | "sparkles" | "server" | "monitor" | "gauge" | "users";
 
 export type Service = {
   icon: ServiceIcon;
@@ -34,112 +34,114 @@ export type Project = {
   description: string;
   url?: string;
   repo?: string;
-  image?: string; // path under /public, e.g. "/projects/acme.png"
   stack: string[];
-};
-
-// Add client quotes here; the section appears once this list has entries.
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
 };
 
 export const resume = {
   name: "Nithin Raj S",
   shortName: "Nithin Raj",
-  title: "Freelance Software Engineer",
+  title: "Full Stack & AI Engineer",
   // TODO: set to your real domain once deployed (used for SEO, sitemap and social previews).
   siteUrl: "https://nithinraj.dev",
-  location: "Kerala, India · working with clients worldwide",
-  availability: "Taking on new projects for 2027",
-  // Optional: put a photo in /public (e.g. /me.jpg) and set it here. It shows as a polaroid in the hero.
-  photo: "",
-  photoCaption: "me, probably mid-code-review",
-  // Optional: a short "hello" video. Use an embed URL (YouTube: https://www.youtube.com/embed/ID,
-  // Loom: https://www.loom.com/embed/ID) or a file in /public such as /hello.mp4.
-  videoUrl: "",
-  // Used for the live "what time is it where I am" line.
+  location: "Kerala, India",
   timeZone: "Asia/Kolkata",
   place: "Kerala",
-  hello: "Hi, I'm Nithin.",
-  // Wrap one word in *single asterisks* to get the hand-drawn underline.
-  headline: "I build websites and web apps that feel *good* to use.",
-  subhead:
-    "I'm a software engineer from Kerala, India. I've spent the last **five years** building for the web, and these days I lead a team of 21 engineers. Alongside that, I work with a few clients at a time on things they actually care about.",
-  // The handwritten sticky note next to the hero.
-  stickyNote: [
-    "Right now:",
-    "leading a team of 21 at Webandcrafts",
-    "rewriting things in Rust (90% smaller apps!)",
-    "open to 1–2 freelance projects",
-  ],
   resumeUrl: "/Nithin_Raj_Resume.pdf",
-  contact: {
-    email: "nithinraj.dev@gmail.com",
-    // TODO: paste your Cal.com / Calendly link. Leave empty ("") and "Book a call" falls back to email.
-    bookingUrl: "",
-    linkedin: "https://www.linkedin.com/in/nithin-s-73069425b",
-    github: "https://github.com/Kaa-dan",
-    responseTime: "I usually reply within a day.",
+
+  hero: {
+    eyebrow: "Full Stack & AI Engineer · Kerala, India",
+    headline: "I build reliable software, end to end.",
+    subhead:
+      "Web apps, AI features, APIs and desktop apps. I've spent **five years** shipping production software with React, Next.js, Node.js and TypeScript, and today I lead a team of **21 engineers** at Webandcrafts.",
+    status: ["Open to full-time roles: India, remote or Gulf", "Taking freelance projects"],
   },
+
+  stats: [
+    { value: "5 yrs", label: "building and shipping production software" },
+    { value: "21", label: "engineers in the team I lead today" },
+    { value: "50%", label: "less development time after rolling out AI-native workflows to 105 engineers" },
+    { value: "90%", label: "smaller desktop app after an Electron → Tauri rewrite" },
+  ],
+
+  paths: {
+    hiring: {
+      label: "For companies hiring",
+      title: "Looking for a senior full-stack or AI engineer?",
+      body: "I'm open to senior and lead roles in full-stack engineering (React/Next.js + Node.js), AI product engineering, or leading an engineering team. Remote, hybrid in India, or onsite in the Gulf.",
+      points: [
+        "Led teams of **7** and **21** engineers: architecture, code reviews, delivery",
+        "Full stack: React, Next.js, NestJS, PostgreSQL, MongoDB, AWS",
+        "Builds AI features: LLM APIs, RAG, tool calling, MCP agents",
+      ],
+    },
+    freelance: {
+      label: "For clients",
+      title: "Need software built?",
+      body: "Tell me what you need and I'll build it: a website, a SaaS product, an internal tool, an AI assistant or a desktop app. One senior engineer, from the first call to launch.",
+      points: [
+        "A fixed quote before any work starts",
+        "Weekly demos on a live preview link",
+        "Clean, documented code that you own",
+        "Remote, with clients in any time zone",
+      ],
+    },
+  },
+
   services: [
     {
       icon: "app",
-      title: "Web apps & SaaS",
-      outcome: "Dashboards, portals and SaaS products that feel fast and are easy to extend.",
-      items: ["MVPs for startups", "Admin panels & dashboards", "Auth, payments, real-time features"],
+      title: "Web apps, SaaS & websites",
+      outcome: "Products and sites that are fast, easy to use and easy to extend.",
+      items: ["MVPs for startups", "Dashboards, portals & admin panels", "SEO-friendly Next.js websites"],
     },
     {
-      icon: "globe",
-      title: "Business & marketing websites",
-      outcome: "SEO-friendly Next.js sites that load instantly and turn visitors into leads.",
-      items: ["Landing pages & company sites", "CMS integration", "Analytics & Core Web Vitals"],
+      icon: "sparkles",
+      title: "AI features & agents",
+      outcome: "Assistants and agents that work with your own data and tools.",
+      items: ["Chatbots & AI assistants", "RAG over your documents", "Tool calling & MCP agents"],
     },
     {
       icon: "server",
-      title: "Full-stack & custom software",
-      outcome: "APIs, backends, integrations and desktop apps, built end to end.",
-      items: ["Node.js / NestJS APIs", "Stripe, Razorpay & third-party APIs", "Desktop apps with Tauri"],
+      title: "APIs & backends",
+      outcome: "Solid backends with clean APIs, built to grow with your product.",
+      items: ["Node.js / NestJS REST & GraphQL", "PostgreSQL, MySQL, MongoDB", "Auth, payments & integrations"],
+    },
+    {
+      icon: "monitor",
+      title: "Desktop apps",
+      outcome: "Small, fast cross-platform desktop apps for Windows, macOS and Linux.",
+      items: ["Rust + Tauri apps", "Electron → Tauri migrations", "Internal tools for your team"],
     },
     {
       icon: "gauge",
       title: "Performance & modernization",
-      outcome: "Make a slow or legacy app fast and maintainable without a risky rewrite.",
-      items: ["Speed & Lighthouse audits", "Legacy React → modern React", "Electron → Tauri migrations"],
-    },
-    {
-      icon: "sparkles",
-      title: "AI-native development",
-      outcome: "Help your team ship faster with Claude Code, Cursor and Codex, safely.",
-      items: ["Workflow setup & guidelines", "Team training sessions", "AI-assisted refactoring"],
+      outcome: "Make a slow or legacy app fast and maintainable, without a risky rewrite.",
+      items: ["Speed & Core Web Vitals audits", "Legacy React → modern React", "Moving to TypeScript"],
     },
     {
       icon: "users",
-      title: "Tech lead on demand",
-      outcome: "Senior frontend leadership for your team, without a full-time hire.",
-      items: ["Architecture & code reviews", "Mentoring developers", "Hiring & tech decisions"],
+      title: "Tech lead for your team",
+      outcome: "Senior leadership and AI-native workflows, without a full-time hire.",
+      items: ["Architecture & code reviews", "Claude Code, Cursor & Codex setup", "Mentoring developers"],
     },
   ] satisfies Service[],
-  results: [
-    { value: "50%", label: "faster delivery after rolling out AI-native workflows" },
-    { value: "90%", label: "smaller desktop app after an Electron → Tauri rewrite" },
-    { value: "105", label: "engineers trained in AI-assisted development" },
-    { value: "~5 yrs", label: "building and shipping production software" },
-  ],
+
+  servicesNote:
+    "Something else in mind? Internal tools, automation, integrations, custom software: if it's software, I can build it. Ask me and I'll tell you honestly whether I'm the right fit.",
+
   caseStudies: [
     {
       title: "Desktop app rewrite: 400 MB down to 40 MB",
-      context: "Internal desktop tool · software agency",
-      problem: "An Electron app was heavy to download, slow to start and expensive to keep running on staff machines.",
+      context: "Internal desktop tool · Webandcrafts",
+      problem: "An Electron app was heavy to download, slow to start and costly to keep running on staff machines.",
       approach:
         "Rewrote it in **Rust + Tauri** while keeping the existing web UI, so the team kept working the same way and nothing had to be relearned.",
       metric: { value: "−90%", label: "app size" },
       stack: ["Rust", "Tauri", "React", "TypeScript"],
     },
     {
-      title: "Getting 105 engineers to ship 2× faster",
-      context: "Engineering org · 100+ developers",
+      title: "Getting 105 engineers to ship faster with AI",
+      context: "Engineering organization · 100+ developers",
       problem: "Teams were curious about AI coding tools but used them inconsistently, with no shared practices or guardrails.",
       approach:
         "Designed and rolled out an **AI-native workflow** (Claude Code, Cursor, Codex) with guidelines, review practices and hands-on training.",
@@ -151,63 +153,14 @@ export const resume = {
       context: "Client product · long-lived codebase",
       problem: "A Bootstrap and class-component codebase had become slow to change and hard to hire for.",
       approach:
-        "Migrated it to **function components, hooks and Tailwind CSS** using AI-assisted refactoring workflows, so the product kept moving while the code got healthier.",
-      metric: { value: "Hooks", label: "migrated from class components" },
+        "Migrated it to **function components, hooks and Tailwind CSS** using AI-assisted refactoring, so the product kept shipping while the code got healthier.",
+      metric: { value: "Live", label: "the product kept shipping during the migration" },
       stack: ["React", "TypeScript", "Tailwind CSS"],
     },
   ] satisfies CaseStudy[],
+
   projects: [] as Project[],
-  testimonials: [] as Testimonial[],
-  process: [
-    {
-      title: "Free discovery call",
-      body: "A 30-minute call about your goals, users and timeline. No commitment, and you'll leave with useful advice either way.",
-    },
-    {
-      title: "Clear proposal",
-      body: "Within a few days you get the scope, milestones and a fixed quote (or a weekly rate for ongoing work).",
-    },
-    {
-      title: "Build in the open",
-      body: "Weekly demos on a live preview link, async updates and direct access to me. You always know where things stand.",
-    },
-    {
-      title: "Launch & support",
-      body: "I deploy, hand over clean, documented code you fully own, and stay available for fixes and next steps.",
-    },
-  ],
-  about: [
-    "I started out as a full-stack developer writing MERN apps, the kind of job where you do the backend in the morning and fix CSS in the evening. Over time I fell for the frontend: the part people actually touch.",
-    "For the last couple of years I've been a lead engineer, which mostly means reviewing a lot of code, making architecture calls and helping people get unstuck. It taught me that most projects don't fail on technology. They fail on unclear scope and bad communication.",
-    "So when we work together, expect a lot of questions up front, honest answers about what's worth building, and regular updates without you having to chase me.",
-  ],
-  signoff: "Nithin",
-  faq: [
-    {
-      q: "How much does a project cost?",
-      a: "It depends on scope. After a short call I send a fixed quote for well-defined projects, or a weekly rate for ongoing work. You'll know the cost before any work starts.",
-    },
-    {
-      q: "How long does a typical project take?",
-      a: "A landing page or small site usually takes 1–2 weeks, and an MVP web app 4–8 weeks. You get a timeline with milestones in the proposal.",
-    },
-    {
-      q: "Do you work with clients outside India?",
-      a: "Yes. I work remotely with clients in any time zone, with a few hours of overlap for calls and async updates the rest of the day.",
-    },
-    {
-      q: "Can you handle design and backend too?",
-      a: "Yes. I build backends and APIs (Node.js, NestJS, MongoDB) and can turn your designs (Figma or otherwise) into polished, accessible UIs.",
-    },
-    {
-      q: "Who owns the code?",
-      a: "You do. All code, accounts and assets are yours from day one, in your own repository.",
-    },
-    {
-      q: "Do you offer support after launch?",
-      a: "Yes. Every project includes a support window for fixes, and I offer monthly retainers for ongoing improvements.",
-    },
-  ],
+
   experience: [
     {
       role: "Lead Software Engineer",
@@ -215,11 +168,12 @@ export const resume = {
       location: "Thrissur",
       period: "Nov 2025 – Present",
       bullets: [
-        "Lead a team of **21 engineers**, owning frontend architecture, code reviews, and delivery across client projects.",
-        "Drove org-wide adoption of **AI-native development** across **105 engineers**, cutting development time by **50%**.",
-        "Rewrote an internal desktop app from **Electron to Rust + Tauri**, shrinking it by **90%**.",
+        "Lead **21 engineers**, owning full-stack architecture, system design, code reviews and delivery to production.",
+        "Build **agentic AI** features (LLM APIs, RAG, tool calling, MCP agents) behind Node.js/NestJS REST APIs.",
+        "Drove **AI-native development** across **105 engineers**, cutting development time by **50%**.",
+        "Rewrote a desktop app from **Electron to Rust + Tauri**, cutting app size by **90%** (~400 MB to ~40 MB).",
       ],
-      stack: ["React.js", "Next.js", "TypeScript", "Rust", "Tauri", "Node.js"],
+      stack: ["React", "Next.js", "TypeScript", "NestJS", "PostgreSQL", "Rust", "Tauri", "AWS"],
     },
     {
       role: "Lead Software Engineer",
@@ -227,10 +181,12 @@ export const resume = {
       location: "Trivandrum",
       period: "Jun 2024 – Oct 2025",
       bullets: [
-        "Led a team of **7 engineers** on React.js/Next.js products.",
-        "Built scalable Next.js apps using **SSR, SSG and ISR** for performance and SEO.",
+        "Led **7 engineers** on full-stack Next.js + Node.js products; owned code reviews, mentoring and architecture.",
+        "Built **REST APIs and microservices** in NestJS with PostgreSQL, MySQL and MongoDB: schema design and query tuning.",
+        "Built Next.js apps with **SSR, SSG and ISR**, reusable component libraries, TanStack Query and Redux Toolkit.",
+        "Shipped with **Docker on AWS** (EC2, S3, Lambda, RDS) via CI/CD, with Jest/Playwright tests and Sentry.",
       ],
-      stack: ["React.js", "Next.js", "TypeScript", "TanStack Query"],
+      stack: ["Next.js", "NestJS", "PostgreSQL", "MongoDB", "Docker", "AWS"],
     },
     {
       role: "Software Engineer",
@@ -238,20 +194,77 @@ export const resume = {
       location: "Trivandrum",
       period: "Jan 2022 – May 2024",
       bullets: [
-        "Full-stack work on **MERN** and **NestJS** projects: React frontends, REST APIs, JWT/OAuth auth and third-party integrations.",
+        "Full-stack developer on **MERN** and **NestJS** projects: React frontends with Node.js/Express + MongoDB backends.",
+        "Built RESTful APIs with **JWT/OAuth 2.0** auth, Stripe/Razorpay payments and real-time Socket.IO features.",
       ],
-      stack: ["React.js", "Node.js", "NestJS", "MongoDB"],
+      stack: ["React", "Node.js", "Express", "NestJS", "MongoDB"],
     },
   ] satisfies Experience[],
+
   skills: [
-    { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "GSAP"] },
-    { group: "Backend", items: ["Node.js", "NestJS", "Express", "MongoDB", "GraphQL", "REST APIs"] },
-    { group: "Integrations", items: ["Stripe", "Razorpay", "OAuth 2.0", "Socket.IO", "Zegocloud"] },
-    { group: "Desktop", items: ["Rust", "Tauri", "Electron"] },
-    { group: "Quality", items: ["Jest", "Playwright", "Testing Library", "WCAG", "Core Web Vitals"] },
-    { group: "Deploy & tools", items: ["Vercel", "AWS", "Docker", "Firebase", "CI/CD", "Sentry"] },
+    { group: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Rust"] },
+    { group: "Frontend", items: ["React", "Next.js", "Redux Toolkit", "TanStack Query", "Tailwind CSS"] },
+    { group: "Backend & APIs", items: ["Node.js", "NestJS", "Express", "REST", "GraphQL", "Microservices"] },
+    { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB"] },
+    { group: "AI", items: ["LLM APIs", "RAG", "Tool calling", "AI agents", "MCP"] },
+    { group: "Desktop", items: ["Tauri", "Electron"] },
+    { group: "Cloud & DevOps", items: ["AWS", "Docker", "Kubernetes", "CI/CD", "Vercel", "NGINX"] },
+    { group: "Quality", items: ["Jest", "Testing Library", "Playwright", "Sentry", "WCAG"] },
   ],
+
+  process: [
+    {
+      title: "Free discovery call",
+      body: "A 30-minute call about your goals, users and timeline. No commitment, and you'll leave with useful advice either way.",
+    },
+    {
+      title: "Clear proposal",
+      body: "Within a few days you get the scope, milestones and a fixed quote, or a weekly rate for ongoing work.",
+    },
+    {
+      title: "Build in the open",
+      body: "Weekly demos on a live preview link, written updates and direct access to me. You always know where things stand.",
+    },
+    {
+      title: "Launch & support",
+      body: "I deploy, hand over clean, documented code that you fully own, and stay available for fixes and next steps.",
+    },
+  ],
+
+  faq: [
+    {
+      q: "Are you looking for a full-time role or freelance work?",
+      a: "Both. I'm open to senior and lead full-time roles (remote, in India or in the Gulf), and I take on a small number of freelance projects at a time.",
+    },
+    {
+      q: "What kind of software can you build?",
+      a: "Web apps, SaaS products, websites, AI assistants and agents, APIs and backends, internal tools and cross-platform desktop apps. If your idea isn't on this page, ask anyway.",
+    },
+    {
+      q: "How much does a project cost?",
+      a: "It depends on scope. After a short call I send a fixed quote for well-defined projects, or a weekly rate for ongoing work. You'll know the cost before any work starts.",
+    },
+    {
+      q: "How long does a typical project take?",
+      a: "A landing page or small site usually takes 1–2 weeks, and an MVP web app 4–8 weeks. The proposal includes a timeline with milestones.",
+    },
+    {
+      q: "Do you work with clients outside India?",
+      a: "Yes. I work remotely with clients in any time zone, with a few hours of overlap for calls and written updates the rest of the day.",
+    },
+    {
+      q: "Who owns the code?",
+      a: "You do. All code, accounts and assets are yours from day one, in your own repository.",
+    },
+  ],
+
+  contact: {
+    email: "nithinraj.dev@gmail.com",
+    linkedin: "https://www.linkedin.com/in/nithin-s-73069425b",
+    github: "https://github.com/Kaa-dan",
+    responseTime: "I usually reply within a day.",
+  },
 };
 
-export const bookingHref = resume.contact.bookingUrl || `mailto:${resume.contact.email}?subject=Project%20enquiry`;
-export const bookingIsExternal = Boolean(resume.contact.bookingUrl);
+export const projectHref = `mailto:${resume.contact.email}?subject=${encodeURIComponent("Project enquiry")}`;
+export const hiringHref = `mailto:${resume.contact.email}?subject=${encodeURIComponent("Job opportunity")}`;

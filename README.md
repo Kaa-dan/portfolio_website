@@ -1,6 +1,6 @@
 # portfolio_website
 
-Personal portfolio of **Nithin Raj S**, Lead Frontend Engineer. A one-page site built with Next.js, TypeScript and Tailwind CSS, exported as static HTML.
+Personal portfolio of **Nithin Raj S**, Full Stack & AI Engineer. One page for both audiences: companies hiring (résumé, experience) and freelance clients (services, process, contact). Built with Next.js, TypeScript and Tailwind CSS, exported as static HTML.
 
 ## Run locally
 
